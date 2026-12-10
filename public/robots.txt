@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /discrete-math/
+Sitemap: https://qdsl.ir/sitemap.xml

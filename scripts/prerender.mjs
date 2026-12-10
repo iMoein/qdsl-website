@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {render} from '../.ssr/entry-server.js';
+const path=new URL('../dist/index.html',import.meta.url);
+const template=await readFile(path,'utf8');
+assert.ok(template.includes('<div id="root"></div>'),'Missing prerender target');
+const content=render();
+assert.ok(content.includes('id="about"')&&content.includes('سامانه یادگیری و مدیریت مطالعه دانشجویی'));
+await writeFile(path,template.replace('<div id="root"></div>',()=>'<div id="root">'+content+'</div>'));
+console.log('PASS: full landing rendered into initial production HTML');
